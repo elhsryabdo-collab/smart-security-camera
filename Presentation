@@ -1,0 +1,35 @@
+# Smart Security Camera System — Team A8
+نظام كاميرا المراقبة الذكية — فريق A8
+
+## Project Overview
+A smart, standalone security camera system built with an **AI-Thinker ESP32-CAM** module, **OV2640** camera sensor, and a **PIR motion sensor** connected to **GPIO 13**. When motion is detected, the system activates the onboard **Flash LED (GPIO 4)**, captures a JPEG image, and sends an instant photo alert to **Telegram** with a cooldown period to prevent duplicate notifications.
+
+- **Repository:** https://github.com/elhsryabdo-collab/smart-security-camera
+- **Team Lead:** عبد الرحمن السيد محمود بدير (`elhsryabdo-collab`)
+
+## Team A8 Members
+- عبد الرحمن السيد محمود بدير (`elhsryabdo-collab`)
+- حسان حمدي علي بدر (`hoso-cpu`)
+- محمد علي مختار محمد (`11mo77amed3li-design`)
+- عبد الرحمن أحمد ماهر الشواف (`alshawaf7000-bot`)
+- عبد الرحمن رمضان عبد الحميد حسن (`abdalrahmanramadan33-ai`)
+- عصام نصر محمد محمود (`essamnasrtwfyq40-alt`)
+
+## Hardware & Power Architecture
+- **Microcontroller:** AI-Thinker ESP32-CAM (Dual-core LX6, Wi-Fi/BT, onboard Flash LED on GPIO 4)
+- **Camera Module:** OV2640 (JPEG capture format for fast upload)
+- **Motion Sensor:** PIR Sensor (VCC -> 5V, GND -> GND, OUT -> GPIO 13)
+- **Power Supply:** Lithium batteries + 5V voltage regulator (~5.1V output) + manual ON/OFF power switch
+- **Programming Interface:** FTDI USB-to-TTL adapter via Arduino IDE (`5V->5V`, `GND->GND`, `TX->U0R`, `RX->U0T`, `IO0->GND` during flashing)
+
+## System Workflow
+1. Connects to a 2.4 GHz Wi-Fi network / mobile hotspot and authenticates with the Telegram Bot API.
+2. Monitors `GPIO 13` for a `HIGH` signal from the PIR motion sensor.
+3. Turns ON the Flash LED (`GPIO 4`) and captures a JPEG frame via the OV2640 sensor.
+4. Sends the captured photo directly to Telegram via HTTPS.
+5. Applies a cooldown window to suppress repeat alerts and conserve data/power.
+
+## Testing & Verification
+- Successfully compiled and flashed firmware via Arduino IDE (`AI Thinker ESP32-CAM`).
+- Verified standalone operation using lithium batteries, 5V voltage regulator, and manual power switch (without FTDI).
+- Confirmed PIR motion detection, Flash LED triggering, and instant Telegram photo delivery over a 2.4 GHz mobile hotspot.
